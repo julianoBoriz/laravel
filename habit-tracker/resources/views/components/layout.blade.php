@@ -9,7 +9,7 @@
     @vite('resources/css/app.css')
 </head>
 
-<body class="bg-[#FFEDD6]">
+<body class="bg-[url('C:nuvens-frutiger.jpg')] bg-cover">
 
 <x-header/>
 {{-- header --}}
