@@ -1,15 +1,7 @@
-<h1>Hello world!</h1>
-<p>
-    Olá, {{ $name }}
-</p>
-<p>
-    Seus hábitos são:
-</p>
-<ul>
-        @foreach ($habits as $item)
-    <li>
-        {{ $item }}
-    </li>
-    @endforeach
-    </li>
-</ul>
+<x-layout>
+    <main class="py-10">
+        <h1 class="text-center">
+            Veja seus hábitos ganharem vida
+        </h1>
+    </main>
+</x-layout>
