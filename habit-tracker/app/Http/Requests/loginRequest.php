@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Override;
 
 class loginRequest extends FormRequest
 {
@@ -24,7 +25,18 @@ class loginRequest extends FormRequest
     {
         return [
             'email' => 'required|email',
-            'password' => 'required|min:6|max:60'
+            'password' => 'required|min:6|max:60',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return[
+            'email.required' => 'O campo e-mail é obrigatório!!!',
+            'email.email' => 'O campo e-mail deve ser um endereço de e-mail válido.',
+            'password.required' => 'O campo senha é obrigatório!!!',
+            'password.min' => 'A senha deve ter no mínimo 6 caracteres.',
+            'password.max' => 'A senha deve ter no máximo 60 caracteres.',
         ];
     }
 }
