@@ -5,15 +5,15 @@
     <div id="github">
         github
         @auth
-        <form action="/logout" method="post">
+        <form action="{{ route('auth.logout') }}" method="post" class="inline">
             @csrf
-            <button type="submit" class="bg-black text-white hover:bg-white hover:text-black p-2 border-white hover:border-black border-2 border-b-6 border-r-6 hover:border-b-4 hover:border-r-4 outline-2 outline-black font-bold -rotate-6">Sair</button>
+            <button type="submit" class="bg-black text-white hover:bg-white hover:text-black p-2 border-white hover:border-black border-2 border-b-4 border-r-4 hover:border-b-6 hover:border-r-6 outline-1 outline-black hover:outline-white font-bold -rotate-9 hover:skew-3 transition">Sair</button>
             </form>
         @endauth
         @guest
-        <form action="/login" method="GET">
+        <form action="{{ route('auth.login') }}" method="GET" class="inline">
             @csrf
-            <button href="/login" class="bg-black text-white hover:bg-white hover:text-black p-2 border-white hover:border-black border-2 border-b-6 border-r-6 hover:border-b-4 hover:border-r-4 outline-2 outline-black font-bold -rotate-6">Login</button>
+            <button href="/login" class="bg-black text-white hover:bg-white hover:text-black p-2 border-white hover:border-black border-2 border-b-4 border-r-4 hover:border-b-6 hover:border-r-6 outline-1 outline-black hover:outline-white font-bold -rotate-9 hover:skew-3 transition">Login</button>
             </form>
         @endguest
     </div>
