@@ -9,7 +9,7 @@
     @vite('resources/css/app.css')
 </head>
 
-<body class="bg-gray-400">
+<body class="bg-gray-200">
 
 <x-header/>
 {{-- header --}}

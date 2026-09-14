@@ -1,12 +1,12 @@
 <x-layout>
     <main class="py-10">
 
-        <section class="bg-black text-white outline-2 outline-white max-w-[600px] mx-auto p-10 pb-6 border-2 mt-4">
+        <section class="bg-black text-white outline-2 outline-white max-w-150 mx-auto p-10 pb-6 border-2 mt-4">
             <h1 class="font-bold text-3xl">
                 Login
             </h1>
             <p>Insira seus dados... <strong><i>Take Your Time</i></strong></p>
-            <form action="/login" method="post" class="flex flex-col gap-1">
+            <form action="{{ route('auth.login') }}" method="post" class="flex flex-col gap-1">
                 @csrf
                 <div class="flex flex-col gap-4 mb-2">
                     <label for="email">E-mail</label>
@@ -32,7 +32,7 @@
                     class="bg-red-600 text-white border-black border-2 border-b-4 border-r-4 p-2">Login</button>
             </form>
             <p class="text-center mt-4">Ainda não tem uma conta?
-                <a href="{{ route('site.register') }} " class="underline"><strong>Crie uma aqui</strong></a>
+                <a href="{{ route('site.register') }} " class="underline hover:opacity-50 transition"><strong>Crie uma aqui</strong></a>
             </p>
         </section>
     </main>

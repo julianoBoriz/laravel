@@ -10,6 +10,7 @@ Route::get('/', [SiteController::class, 'index'])->name('site.index');
 Route::get('/login', [LoginController::class, 'index'])->name('site.login');
 Route::post('/login', [LoginController::class, 'authenticate'])->name('auth.login');
 Route::get('/cadastro', [RegisterController::class, 'index'])->name('site.register');
+Route::post('/cadastro', [RegisterController::class, 'store'])->name('auth.register');
 
 Route::middleware('auth')->group(function(){
 
