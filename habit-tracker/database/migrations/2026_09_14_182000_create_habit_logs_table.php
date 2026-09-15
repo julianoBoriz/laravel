@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Habit;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -18,8 +19,14 @@ return new class extends Migration
                 ->foreignIdFor(User::class)
                 ->constrained()
                 ->cascadeOnDelete();
+            $table
+                ->foreignIdFor(Habit::class)
+                ->constrained()
+                ->cascadeOnDelete();
             $table->date('completed_at');
             $table->timestamps();
+
+            $table ->unique(['habit_id', 'completed_at']);
         });
     }
 

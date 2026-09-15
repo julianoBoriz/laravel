@@ -17,9 +17,17 @@ class HabitFactory extends Factory
      */
     public function definition(): array
     {
+        $habits = [
+            'Falar',
+            'Perturbar',
+            'Jogar Brawl Stars',
+            'Falar sobre Brawl Stars',
+            'Rir',
+        ];
+
         return [
             'user_id' => 1,
-            'name'
+            'name' => $this->faker->unique()->randomElement($habits),       
         ];
     }
 }

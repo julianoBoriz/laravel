@@ -3,21 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\View\View;
+
 
 class SiteController extends Controller
 {
     //
-    public function index()
+    public function index(): View
     {
-        $name = 'Isaac';
-        $habits = ['Jogar Brawl Stars', 'Encher o saco', 'Furtar', 'Orar', 'Rir', 'Dormir', 'Ah naoo'];
-        return view('home', [
-            'name' => $name,
-            'habits' => $habits
-        ]);
+        return view(view: 'home');
     }
 
-    public function dashboard(){
+    public function dashboard(): View
+    {
+        $habits = auth()->user()->habits;
         return view('dashboard');
     }
 }
