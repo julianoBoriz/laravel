@@ -16,7 +16,7 @@ class SiteController extends Controller
 
     public function dashboard(): View
     {
-        $habits = auth()->user()->habits;
-        return view('dashboard');
+        $habits = auth()->user()-> habits;
+        return view('dashboard', compact('habits'));
     }
 }
