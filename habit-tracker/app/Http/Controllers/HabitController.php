@@ -58,6 +58,14 @@ class HabitController extends Controller
      */
     public function destroy(Habit $habit)
     {
-        //
+        if($habit->user_id != auth()->user()->id){
+            abort(403, message: 'Isso não te pertence!');
+        }
+
+        $habit->delete();
+
+        return redirect()
+            ->route('site.dashboard')
+            ->with('success', 'Hábito deletado com sucesso!');
     }
 }

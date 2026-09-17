@@ -5,16 +5,16 @@
         </h1>
         @auth
             <p>Take Your Time, {{ auth()->user()->name }}!</p>
-            <a href="{{ route('habit.create') }}" class="p-2 border-2 bg-white font-bold">
+            <a href="{{ route('habit.create') }}" class="p-2 border-2 bg-white font-bold w-auto">
                 Criar novo hábito!
             </a>
 
-@@session('sucess')
-    <p class="bg-purple-300 border border-purple-200 px-2 block mt-4 max-w-4">
-        Mensagem
-        {{ session('success') }}
-    </p>
-@endsession
+            @session('sucess')
+                <p class="bg-purple-500 border-2 border-purple-300 px-2 block mt-4 w-50">
+                    Mensagem
+                    {{ session('success') }}
+                </p>
+            @endsession
 
             <div>
                 <h2 class="text-xl mt-4">
@@ -34,7 +34,16 @@
                                 <p class="font-light text-md">
                                     ({{ $item->created_at->format('d-m-Y') }})
                                 </p>
+                                <form action="{{ route('habit.destroy', $item ) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button
+                                        class="bg-black text-white p-2 border-white  border-2 border-b-4 border-r-4 hover:border-b-6 hover:border-r-6 outline-1 outline-black font-bold -rotate-9 hover:skew-3 transition cursor-pointer">
+                                        <x-icons.trash />
+                                    </button>
+                                </form>
                             </div>
+
                         </li>
                     @empty
                         <p>
@@ -43,10 +52,11 @@
                         <a href="/habito/cadastrar"
                             class="bg-black text-white hover:bg-white hover:text-black p-2 pl-5 border-white hover:border-black border-2 border-b-4 border-r-4 hover:border-b-6 hover:border-r-6 outline-1 outline-black hover:outline-white font-bold -rotate-5 hover:skew-3 w-80 transition">Cadastrar
                             novo hábito</a>
-                    @endforelse
-                </ul>
+                    @endempty
+                @endforelse
+            </ul>
 
-            </div>
-        
+        </div>
+
     </main>
 </x-layout>
