@@ -10,6 +10,12 @@ use Illuminate\View\View;
 class HabitController extends Controller
 {
 
+public function index(): View
+    {
+        $habits = auth()->user()-> habits;
+        return view('dashboard', compact('habits'));
+    }
+
     public function create(): View
     {
         return view('habits.create');
@@ -25,7 +31,7 @@ class HabitController extends Controller
         auth()->user()->habits()->create($validated);
 
         return redirect()
-            ->route('site.dashboard')
+            ->route('habits.index')
             ->with('sucess', 'Hábito criado com sucesso!');
     }
 
@@ -42,7 +48,7 @@ class HabitController extends Controller
      */
     public function edit(Habit $habit)
     {
-        //
+        return view('habits.edit', compact('habit'));
     }
 
     /**
@@ -50,7 +56,14 @@ class HabitController extends Controller
      */
     public function update(Request $request, Habit $habit)
     {
-        //
+        if($habit->user_id != auth()->user()->id){
+            abort(403, message: 'Isso não te pertence!');
+        }
+        $habit->update($request->all());
+
+        return redirect()
+        ->route('habits.index')
+        ->with('success', 'Hábito atualizado com sucesso!');
     }
 
     /**
@@ -65,7 +78,7 @@ class HabitController extends Controller
         $habit->delete();
 
         return redirect()
-            ->route('site.dashboard')
+            ->route('habits.index')
             ->with('success', 'Hábito deletado com sucesso!');
     }
 }

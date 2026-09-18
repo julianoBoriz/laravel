@@ -4,7 +4,7 @@
             Cadastrar novo hábito
         </h1>
         <section class="bg-white max-w-150 mx-auto p-10 border-2 mt-4">
-            <form action="{{ route('habit.store') }}" method="POST" class="flex flex-col">
+            <form action="{{ route('habits.store') }}" method="POST" class="flex flex-col">
                 @csrf
                 <div class="flex flex-col gap-4 mb-2">
                     <label for="name">Nome do Hábito</label>

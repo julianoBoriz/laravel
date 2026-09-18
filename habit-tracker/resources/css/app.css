@@ -6,4 +6,35 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-habit-red: #EF4444;
+}
+
+habit-p5-btn {
+    background-color: black;
+    color: white;
+
+    border-white;
+
+    border-2;
+    border-b-4;
+    border-r-4;
+
+    outline-1;
+    outline-black;
+
+    font-bold;
+    -rotate-9;
+
+    transition;
+}
+
+habit-p5-btn:hover {
+    background-color: white;
+    color: black;
+    border-color: black;
+    border-bottom: 6px solid black;
+    border-right: 6px;
+    outline-white;
+    skew-3;
 }

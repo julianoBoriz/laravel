@@ -5,13 +5,13 @@
         </h1>
         @auth
             <p>Take Your Time, {{ auth()->user()->name }}!</p>
-            <a href="{{ route('habit.create') }}" class="p-2 border-2 bg-white font-bold w-auto">
+            <a href="{{ route('habits.create') }}" class="p-2 border-2 bg-white font-bold w-auto">
                 Criar novo hábito!
             </a>
 
             @session('sucess')
                 <p class="bg-purple-500 border-2 border-purple-300 px-2 block mt-4 w-50">
-                    Mensagem
+                    SUCESSO
                     {{ session('success') }}
                 </p>
             @endsession
@@ -34,7 +34,10 @@
                                 <p class="font-light text-md">
                                     ({{ $item->created_at->format('d-m-Y') }})
                                 </p>
-                                <form action="{{ route('habit.destroy', $item ) }}" method="POST">
+                                <a href="{{ route('habits.edit', $item->id) }}" class="bg-black text-white p-2 border-white  border-2 border-b-4 border-r-4 hover:border-b-6 hover:border-r-6 outline-1 outline-black font-bold -rotate-9 hover:skew-3 transition cursor-pointer">
+                                    <x-icons.edit />
+                                </a>
+                                <form action="{{ route('habits.destroy', $item ) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
                                     <button
