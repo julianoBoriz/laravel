@@ -10,31 +10,43 @@
     --color-habit-red: #EF4444;
 }
 
-habit-p5-btn {
+.habit-p5-btn {
+
+    color: white;
+
+    border-color: white;
+    border: solid;
+    border-width: 2px 4px 4px 2px;
+
+    outline: 1px solid black;
+
+    font-weight: bold;
+}
+
+.habit-p5-btn:hover {
+    
+    color: black;
+
+    border-color: black;
+    border-width: 2px 6px 6px 2px;
+
+    outline: 1px solid white;
+    
+}
+
+.habit-p5-btn-crud {
     background-color: black;
     color: white;
 
-    border-white;
+    border-color: white;
+    border: solid;
+    border-width: 2px 4px 4px 2px;
 
-    border-2;
-    border-b-4;
-    border-r-4;
+    outline: 1px solid black;
 
-    outline-1;
-    outline-black;
-
-    font-bold;
-    -rotate-9;
-
-    transition;
+    font-weight: bold;
 }
 
-habit-p5-btn:hover {
-    background-color: white;
-    color: black;
-    border-color: black;
-    border-bottom: 6px solid black;
-    border-right: 6px;
-    outline-white;
-    skew-3;
+.habit-p5-btn-crud:hover {
+    border-width: 2px 6px 6px 2px;
 }
